@@ -59,7 +59,7 @@ pnpm --filter @predictx/web build
 Deploy the Lite contracts first. From the repository root:
 
 ```bash
-make deploy-local
+pnpm deploy:local
 ```
 
 Or deploy to Base Sepolia with `forge script` as described in the root README. Copy the printed

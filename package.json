@@ -2,41 +2,31 @@
   "name": "predictx",
   "version": "0.0.0",
   "private": true,
-  "description": "PredictX Lite — parimutuel binary prediction market on Base Sepolia",
+  "description": "PredictX Lite — parimutuel binary prediction market on Sepolia",
   "packageManager": "pnpm@11.27.0",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
+    "build": "pnpm -r --if-present build",
+    "dev": "pnpm -r --parallel --if-present dev",
     "lint": "eslint .",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "clean": "turbo run clean",
-    "prepare": "husky"
+    "clean": "pnpm -r --if-present run clean",
+    "chain": "anvil --chain-id 31337",
+    "contracts:deps": "forge install --root packages/contracts foundry-rs/forge-std@v1.17.0 --no-git --shallow && forge install --root packages/contracts OpenZeppelin/openzeppelin-contracts@v5.7.0 --no-git --shallow",
+    "deploy:local": "pnpm --filter @predictx/contracts deploy:local"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.14.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
     "prettier": "^3.10.0",
-    "turbo": "^2.11.11",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.72.2"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,mjs,cjs}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{json,md,yml,yaml,css}": [
-      "prettier --write"
-    ]
   }
 }

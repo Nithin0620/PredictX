@@ -43,7 +43,7 @@ PredictX/
 
 ```bash
 pnpm install
-make contracts-deps
+pnpm contracts:deps
 pnpm format:check
 pnpm lint
 pnpm typecheck
@@ -55,10 +55,10 @@ pnpm build
 
 ```bash
 # terminal 1
-make chain
+pnpm chain
 
 # terminal 2
-make deploy-local
+pnpm deploy:local
 ```
 
 The deploy script prints the MockUSDC and factory addresses. Copy them into
@@ -103,6 +103,16 @@ forge script script/DeployLite.s.sol:DeployLite \
 ```
 
 Use a dedicated, funded testnet wallet. Never commit `.env`.
+
+To deploy with the thirdweb CLI instead, run it from `packages/contracts`:
+
+```bash
+cd packages/contracts
+pnpm dlx thirdweb deploy -k "$TW_SECRET"
+```
+
+Deploy `DevUSDC` first with `initialOwner` set to your wallet, then `PredictXFactory` with
+`collateral_` set to the `DevUSDC` address.
 
 ## Frontend routes
 

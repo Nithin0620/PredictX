@@ -17,7 +17,7 @@ export function Header() {
           <span>
             <span className="block text-sm font-bold tracking-wide text-white">PredictX</span>
             <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-300/80">
-              Lite · Base Sepolia
+              Lite · {config.chain.name}
             </span>
           </span>
         </Link>

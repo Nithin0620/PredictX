@@ -37,7 +37,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install contract dependencies
-        run: make contracts-deps
+        run: pnpm contracts:deps
 
       - name: Lint (JS/TS)
         run: pnpm lint
